@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff3f5">
+<title>A little something for you ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--pink:#f6aebd;--rose:#d96f8b;--ink:#604752;--cream:#fffaf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 15%,#ffe2e9 0,transparent 32%),radial-gradient(circle at 90% 80%,#f9dce7 0,transparent 35%),linear-gradient(135deg,#fff8f4,#fff0f4);overflow-x:hidden}
+main{width:min(720px,92%);margin:0 auto;padding:38px 0 55px;position:relative;z-index:1}
+.card{background:#ffffffc9;border:1px solid #fff;border-radius:30px;padding:clamp(25px,6vw,54px);box-shadow:0 18px 60px #bd71851c;text-align:center;backdrop-filter:blur(8px)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#b77a8b;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(38px,8vw,62px);line-height:1.08;margin:18px 0 14px}
+h2{font-size:clamp(30px,6vw,42px);margin:10px 0 16px}
+p{line-height:1.8;font-size:15px;color:#806873}
+.flower{font-size:35px;display:inline-block;animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(12deg) translateY(-5px)}}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:30px auto 8px;min-height:58px;position:relative}
+button{border:0;border-radius:999px;padding:15px 25px;font:600 14px 'DM Sans';cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.primary{background:linear-gradient(135deg,#e88da5,#d96f8b);color:white;box-shadow:0 8px 20px #d96f8b45}
+.secondary{background:#fff0f3;color:#a66c7d;border:1px solid #f4d6df}
+#never{position:relative}
+.hidden{display:none!important}
+.note{font-size:12px;color:#b18b96;margin-top:18px}
+.message{margin-top:22px;padding:26px 22px;background:linear-gradient(145deg,#fff7f4,#fff0f4);border-radius:22px;text-align:left}
+.message p{margin:10px 0}
+.signature{font-family:'Playfair Display',serif;font-style:italic;color:#bd7188;font-size:20px;text-align:right;margin-top:18px}
+.divider{width:65px;height:1px;background:#edc3ce;margin:28px auto}
+textarea{width:100%;min-height:130px;resize:vertical;border:1px solid #f0d5dc;border-radius:17px;background:#fffdfc;padding:16px;font:14px/1.7 'DM Sans';color:var(--ink);outline:none}
+textarea:focus{border-color:#d98ca1;box-shadow:0 0 0 3px #f8e3e9}
+textarea::placeholder{color:#c4a6af}
+.local-note{font-size:11px!important;color:#b18b96!important;margin:10px 0 0}
+footer{text-align:center;font-size:11px;color:#b18b96;margin:22px 0 0}
+.float{position:fixed;z-index:0;pointer-events:none;opacity:.55;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+#yay{padding-top:15px}
+.sparkle{font-size:26px}
+@media(max-width:480px){main{padding-top:22px}.card{border-radius:25px}.actions{gap:10px}button{padding:14px 21px}}
+</style>
+</head>
+<body>
+<div id="floaties" aria-hidden="true"></div>
+<main>
+<section class="card" id="intro">
+  <div class="flower">🌷</div>
+  <div class="kicker">a tiny question for you</div>
+  <h1>Sooo… when are we finally meeting?</h1>
+  <p>Because I think a proper catch-up, a few laughs and some quality time are long overdue. ♡</p>
+  <div class="actions">
+    <button class="primary" id="soon">Very soon ❤️</button>
+    <button class="secondary" id="never">Never 🙃</button>
+  </div>
+  <div class="note">Choose wisely… I have a tiny preference. hehe</div>
+</section>
+
+<section class="card hidden" id="yay">
+  <div class="sparkle">✨ 🌸 ✨</div>
+  <div class="kicker">excellent choice, obviously</div>
+  <h2>YAYYYYY! 🥹</h2>
+  <p>You just made someone's day a little brighter.</p>
+  <div class="divider"></div>
+  <div class="message">
+    <h2 style="font-size:29px;text-align:center">A little note for you ♡</h2>
+    <p>Hey you,</p>
+    <p>I just wanted to say that I'm genuinely glad our paths crossed. You have this lovely way of making ordinary conversations feel a little less ordinary.</p>
+    <p>I hope life gives you a hundred reasons to smile, even on the days when you don't feel like it. And I hope we get to make some really good memories together — the kind we'll randomly remember and laugh about later.</p>
+    <p>No big speech, no hidden expectations. Just a reminder that you're appreciated more than you probably realise. And honestly… some people are just extra nice to have around. You're one of them. ♡</p>
+    <p class="signature">— someone looking forward to that meet-up 🌷</p>
+  </div>
+  <div class="divider"></div>
+</section>
+<footer>made with a little extra thought & a lot of good wishes ♡</footer>
+</main>
+<script>
+const floaties=document.getElementById('floaties');
+const symbols=['♡','✿','✧','♥'];
+for(let i=0;i<19;i++){
+ const el=document.createElement('span');el.className='float';el.textContent=symbols[i%symbols.length];
+ el.style.left=(Math.random()*100)+'%';el.style.fontSize=(12+Math.random()*18)+'px';
+ el.style.animationDuration=(13+Math.random()*17)+'s';el.style.animationDelay=(-Math.random()*25)+'s';
+ floaties.appendChild(el);
+}
+const never=document.getElementById('never');
+function dodge(){
+ const area=never.parentElement.getBoundingClientRect();
+ const maxX=Math.max(0,Math.min(window.innerWidth-125,area.left+area.width-110));
+ const minX=Math.max(8,area.left-10);
+ const x=minX+Math.random()*Math.max(1,maxX-minX);
+ const y=area.top+(Math.random()*100-45);
+ never.style.position='fixed';never.style.left=Math.max(8,Math.min(window.innerWidth-115,x))+'px';
+ never.style.top=Math.max(8,Math.min(window.innerHeight-55,y))+'px';
+}
+never.addEventListener('mouseenter',dodge);
+never.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+never.addEventListener('click',e=>{e.preventDefault();dodge();});
+document.getElementById('soon').addEventListener('click',()=>{
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('yay').classList.remove('hidden');
+ never.style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+
+</script>
+</body>
+</html>
